@@ -27,5 +27,5 @@ class AtribuicoesProfessores(Base):
     __tablename__ = "atribuicoes_professores"
 
     id = Column(Integer, primary_key=True, index=True)
-    professor_id = Column(Integer, ForeignKey("professores,id"))
+    professor_id = Column(Integer, ForeignKey("professores.id"))
     materia_da_turma_id = Column(Integer, ForeignKey("materias_da_turma.id"))
