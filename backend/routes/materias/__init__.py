@@ -111,6 +111,28 @@ async def remove_professor(materia_id: int, professor_id: int) -> Status:
     pass
 
 
+@app.post("/{materia_id}/estudantes/{estudante_id}")
+async def adiciona_estudante(materia_id: int, estudante_id: int) -> Status:
+    """Adiciona um estudante a uma materia existente.
+
+    Diretor e Administrador
+    -----------------------
+    Apenas diretores e administradores têm permissão para adicionar estudantes a materias.
+    """
+    pass
+
+
+@app.delete("/{materia_id}/estudantes/{estudante_id}")
+async def remove_estudante(materia_id: int, estudante_id: int) -> Status:
+    """Remove um estudante de uma materia existente.
+    
+    Diretor e Administrador
+    -----------------------
+    Apenas diretores e administradores têm permissão para remover estudantes de materias.
+    """
+    pass
+
+
 @app.delete("/{materia_id}")
 async def remove_materia(materia_id: int) -> Status:
     """Remove uma materia do sistema.
