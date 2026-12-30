@@ -5,11 +5,6 @@ from pydantic import BaseModel, Field
 app = APIRouter(prefix="/materias", tags=["Materias"])
 
 
-class Status(BaseModel):
-    code: str = Field(..., description="Código de status da operação")
-    detail: str = Field(..., description="Mensagem de erro detalhada")
-
-
 class Materia(BaseModel):
     id: int = Field(..., description="Identificador único da materia")
     titulo: str = Field(..., description="Título da materia")
@@ -18,7 +13,7 @@ class Materia(BaseModel):
 
 
 @app.get("/")
-async def materias() -> list[Materia] | Status:
+async def materias() -> list[Materia]:
     """Retorna todas as materias disponíveis para o usuário.
     
     Estudante
@@ -41,7 +36,7 @@ async def materias() -> list[Materia] | Status:
 
 
 @app.get("/{materia_id}")
-async def materia(materia_id: int) -> Materia | Status:
+async def materia(materia_id: int) -> Materia:
     """Retorna informações detalhadas sobre uma materia específica.
 
     Estudante
@@ -62,7 +57,7 @@ class CriarMateria(BaseModel):
     horario: str = Field(..., description="Horário em que a nova materia será ministrada")
 
 @app.post("/")
-async def cria_materia(payload: CriarMateria) -> Status:
+async def cria_materia(payload: CriarMateria):
     """Cria uma nova materia no sistema.
 
     Permite a usuários privilegiados criar uma nova materia, fornecendo informações como
@@ -80,7 +75,7 @@ class AtualizarMateria(BaseModel):
     horario: str = Field(..., description="Horário em que a nova materia será ministrada")
 
 @app.put("/{materia_id}")
-async def atualiza_materia(materia_id: int, payload: AtualizarMateria) -> Status:
+async def atualiza_materia(materia_id: int, payload: AtualizarMateria):
     """Atualiza informações de uma materia existente.
     
     Diretor e Administrador
@@ -91,7 +86,7 @@ async def atualiza_materia(materia_id: int, payload: AtualizarMateria) -> Status
 
 
 @app.post("/{materia_id}/professores/{professor_id}")
-async def adiciona_professor(materia_id: int, professor_id: int) -> Status:
+async def adiciona_professor(materia_id: int, professor_id: int):
     """Adiciona um professor a uma materia existente.
     
     Diretor e Administrador
@@ -101,7 +96,7 @@ async def adiciona_professor(materia_id: int, professor_id: int) -> Status:
     pass
 
 @app.delete("/{materia_id}/professores/{professor_id}")
-async def remove_professor(materia_id: int, professor_id: int) -> Status:
+async def remove_professor(materia_id: int, professor_id: int):
     """Remove um professor de uma materia existente
     
     Diretor e Administrador
@@ -112,7 +107,7 @@ async def remove_professor(materia_id: int, professor_id: int) -> Status:
 
 
 @app.post("/{materia_id}/estudantes/{estudante_id}")
-async def adiciona_estudante(materia_id: int, estudante_id: int) -> Status:
+async def adiciona_estudante(materia_id: int, estudante_id: int):
     """Adiciona um estudante a uma materia existente.
 
     Diretor e Administrador
@@ -123,7 +118,7 @@ async def adiciona_estudante(materia_id: int, estudante_id: int) -> Status:
 
 
 @app.delete("/{materia_id}/estudantes/{estudante_id}")
-async def remove_estudante(materia_id: int, estudante_id: int) -> Status:
+async def remove_estudante(materia_id: int, estudante_id: int):
     """Remove um estudante de uma materia existente.
     
     Diretor e Administrador
@@ -134,7 +129,7 @@ async def remove_estudante(materia_id: int, estudante_id: int) -> Status:
 
 
 @app.delete("/{materia_id}")
-async def remove_materia(materia_id: int) -> Status:
+async def remove_materia(materia_id: int):
     """Remove uma materia do sistema.
     
     Diretor e Administrador
