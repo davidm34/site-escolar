@@ -37,7 +37,7 @@ async def materias() -> list[Materia] | Status:
     Mostra todas as materias da instituição, incluindo informações como 
     título, professores associados, lista de estudantes e horários.
     """
-    return {"message": "List of materias"}
+    pass
 
 
 @app.get("/{materia_id}")
@@ -54,7 +54,7 @@ async def materia(materia_id: int) -> Materia | Status:
     professores associados e horários.
 
     """
-    return {"message": f"Get materias with ID {materia_id}"}
+    pass
 
 
 class CriarMateria(BaseModel):
@@ -68,19 +68,55 @@ async def cria_materia(payload: CriarMateria) -> Status:
     Permite a usuários privilegiados criar uma nova materia, fornecendo informações como
     título, professor responsável e horários.
 
-    Atenção
-    -------
+    Diretor e Administrador
+    -----------------------
     Apenas diretores e administradores têm permissão para criar novas materias.
     """
-    return {"message": "Create a new materias"}
+    pass
+
+
+class AtualizarMateria(BaseModel):
+    titulo: str = Field(..., description="Título da nova materia")
+    horario: str = Field(..., description="Horário em que a nova materia será ministrada")
+
+@app.put("/{materia_id}")
+async def atualiza_materia(materia_id: int, payload: AtualizarMateria) -> Status:
+    """Atualiza informações de uma materia existente.
+    
+    Diretor e Administrador
+    -----------------------
+    Apenas diretores e administradores têm permissão para atualizar informações de materias existentes.
+    """
+    pass
+
+
+@app.post("/{materia_id}/professores/{professor_id}")
+async def adiciona_professor(materia_id: int, professor_id: int) -> Status:
+    """Adiciona um professor a uma materia existente.
+    
+    Diretor e Administrador
+    -----------------------
+    Apenas diretores e administradores têm permissão para adicionar professores a materias.
+    """
+    pass
+
+@app.delete("/{materia_id}/professores/{professor_id}")
+async def remove_professor(materia_id: int, professor_id: int) -> Status:
+    """Remove um professor de uma materia existente
+    
+    Diretor e Administrador
+    -----------------------
+    Apenas diretores e administradores têm permissão para remover professores de materias.
+    """
+    pass
 
 
 @app.delete("/{materia_id}")
 async def remove_materia(materia_id: int) -> Status:
     """Remove uma materia do sistema.
     
-    Atenção
-    -------
+    Diretor e Administrador
+    -----------------------
     Apenas diretores e administradores têm permissão para remover materias do sistema.
     """
-    return {"message": f"Delete materias with ID {materia_id}"}
+    pass
