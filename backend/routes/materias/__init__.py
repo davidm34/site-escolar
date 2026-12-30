@@ -1,11 +1,24 @@
 from fastapi import APIRouter
+from pydantic import BaseModel, Field
 
 
 app = APIRouter(prefix="/materias", tags=["Materias"])
 
 
+class Status(BaseModel):
+    code: str = Field(..., description="Código de status da operação")
+    detail: str = Field(..., description="Mensagem de erro detalhada")
+
+
+class Materia(BaseModel):
+    id: int = Field(..., description="Identificador único da materia")
+    titulo: str = Field(..., description="Título da materia")
+    professores: list[str] = Field(..., description="Nomes dos professores responsáveis pela materia")
+    horario: str = Field(..., description="Horário em que a materia é ministrada")
+
+
 @app.get("/")
-async def materias():
+async def materias() -> list[Materia] | Status:
     """Retorna todas as materias disponíveis para o usuário.
     
     Estudante
@@ -26,21 +39,9 @@ async def materias():
     """
     return {"message": "List of materias"}
 
-@app.post("/")
-async def cria_materia():
-    """Cria uma nova materia no sistema.
-
-    Permite a usuários privilegiados criar uma nova materia, fornecendo informações como
-    título, professor responsável e horários.
-
-    Atenção
-    -------
-    Apenas diretores e administradores têm permissão para criar novas materias.
-    """
-    return {"message": "Create a new materias"}
 
 @app.get("/{materia_id}")
-async def materia(materia_id: int):
+async def materia(materia_id: int) -> Materia | Status:
     """Retorna informações detalhadas sobre uma materia específica.
 
     Estudante
@@ -55,8 +56,27 @@ async def materia(materia_id: int):
     """
     return {"message": f"Get materias with ID {materia_id}"}
 
+
+class CriarMateria(BaseModel):
+    titulo: str = Field(..., description="Título da nova materia")
+    horario: str = Field(..., description="Horário em que a nova materia será ministrada")
+
+@app.post("/")
+async def cria_materia(payload: CriarMateria) -> Status:
+    """Cria uma nova materia no sistema.
+
+    Permite a usuários privilegiados criar uma nova materia, fornecendo informações como
+    título, professor responsável e horários.
+
+    Atenção
+    -------
+    Apenas diretores e administradores têm permissão para criar novas materias.
+    """
+    return {"message": "Create a new materias"}
+
+
 @app.delete("/{materia_id}")
-async def remove_materia(materia_id: int):
+async def remove_materia(materia_id: int) -> Status:
     """Remove uma materia do sistema.
     
     Atenção
