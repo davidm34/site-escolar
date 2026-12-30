@@ -9,4 +9,23 @@ class Turmas(Base):
 
 
 class Materias(Base):
-    __table
+    __tablename__ = "materias"
+
+    id = Column(Integer, primary_key=True, index=True)
+    nome = Column(String(255), nullable=False)
+
+
+class MateriasDaTurma(Base):
+    __tablename__ = "materias_da_turma"
+
+    id = Column(Integer, primary_key=True, index=True)
+    turma_id = Column(Integer, ForeignKey("turmas.id"), nullable=False)
+    materia_id = Column(Integer, ForeignKey("materias.id"), nullable=False)
+
+
+class AtribuicoesProfessores(Base):
+    __tablename__ = "atribuicoes_professores"
+
+    id = Column(Integer, primary_key=True, index=True)
+    professor_id = Column(Integer, ForeignKey("professores,id"))
+    materia_da_turma_id = Column(Integer, ForeignKey("materias_da_turma.id"))
