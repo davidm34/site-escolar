@@ -29,3 +29,10 @@ class AtribuicoesProfessores(Base):
     id = Column(Integer, primary_key=True, index=True)
     professor_id = Column(Integer, ForeignKey("professores.id"))
     materia_da_turma_id = Column(Integer, ForeignKey("materias_da_turma.id"))
+
+
+class TurmasAvisos(Base):
+    __tablename__ = "TurmasAvisos"
+
+    aviso_id = Column(ForeignKey("avisos.id"), primary_key=True)
+    turma_id = Column(ForeignKey("turma.id"), primary_key=True)
