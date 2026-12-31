@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from config.database import get_db
-from models.diretor import DiretorModel
+from models.usuarios import Diretores
+from schemas.diretores import DiretorResponse, DiretorCreate
 
 router = APIRouter( 
     prefix="/diretores"
@@ -9,4 +10,12 @@ router = APIRouter(
 )
 
 
-@router.get("/", response_model=)
+# Listar todos os diretores
+@router.get("/", response_model=list[DiretorResponse])
+def listar_diretores(db: Session = Depends(get_db)):
+    diretores = db.query(Diretores).all()
+    return diretores
+
+@router.post("/", response_model=DiretorResponse)
+def criar_diretor(dados : DiretorCreate,  db : Session = Depends(get_db)):
+    
