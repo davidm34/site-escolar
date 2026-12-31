@@ -2,11 +2,11 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from config.database import get_db
 from models.usuarios import Diretores
-from schemas.diretores import DiretorResponse, DiretorCreate
+from schemas.diretores import DiretorResponse, DiretorCreate, DiretorUpdate
 from utils.geradorCredenciais import gerarCredenciais
 
 router = APIRouter( 
-    prefix="/diretores"
+    prefix="/diretores",
     tags="Diretores"
 )
 
@@ -17,6 +17,7 @@ def listar_diretores(db: Session = Depends(get_db)):
     diretores = db.query(Diretores).all()
     return diretores
 
+# Criar um diretor
 @router.post("/", response_model=DiretorResponse)
 def criar_diretor(dados : DiretorCreate,  db : Session = Depends(get_db)):
     login, senha = gerarCredenciais(dados.nome_completo)
@@ -29,3 +30,19 @@ def criar_diretor(dados : DiretorCreate,  db : Session = Depends(get_db)):
     db.commit()
     db.refresh(novo_diretor)
     return novo_diretor
+
+# Atualizar dados do diretor
+@router.patch("/{diretor_id}", response_model=DiretorResponse)
+def atualizar_diretor(dados: DiretorUpdate, db: Session = Depends(get_db)):
+    diretor = db.query(Diretores).filter(Diretores.id == dados.id).first()
+
+    if diretor is None:
+        raise HTTPException(statuscode=401, detail="Diretor não encontrado")
+
+    dados_atualizados = dados.model_dump(excluse_unset=True)
+    for campo, valor in dados_atualizados.items():
+        setattr(diretor, campo, valor)
+
+    db.commit()
+    db.refresh(diretor)
+    return diretor
