@@ -8,6 +8,9 @@ class AlunoResponse(BaseModel):
     cargo: str
     turma_id: int
 
+class AlunosTurma(BaseModel):
+    turma_id: str
+
 class AlunoCreate(BaseModel):
     nome_completo: str
     turma_id: str
