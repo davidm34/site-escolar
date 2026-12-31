@@ -27,4 +27,3 @@ def criar_aluno(dados: AlunoCreate, db : Session = Depends(get_db)):
     id_turma = db.query(Turmas).filter(Turmas.id == dados.turma_id).first()
     if id_turma is None: 
         raise HTTPException(status_code=401, detail="Turma não encontrada")
-    
