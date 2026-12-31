@@ -47,7 +47,7 @@ def atualizar_diretor(dados: DiretorUpdate, db: Session = Depends(get_db)):
     db.refresh(diretor)
     return diretor
 
-
+# Deletar Diretor 
 @router.delete("/{diretor_id}", status_code=204)
 def remover_diretor(dados: DiretorDelete, db: Session = Depends(get_db)):
     diretor = db.query(Diretores.filter(Diretores.id == dados.id).first())

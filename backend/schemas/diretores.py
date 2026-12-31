@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 
 class DiretorResponse(BaseModel):
-    id: str
+    id: int
     nome_completo: str
     login: str
     senha: str
@@ -15,4 +15,4 @@ class DiretorUpdate(BaseModel):
     senha: str
 
 class DiretorDelete(BaseModel):
-    id : str
+    id : int
