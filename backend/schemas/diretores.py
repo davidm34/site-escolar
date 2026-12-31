@@ -13,3 +13,6 @@ class DiretorCreate(BaseModel):
 class DiretorUpdate(BaseModel):
     nome_completo: str
     senha: str
+
+class DiretorDelete(BaseModel):
+    id : str

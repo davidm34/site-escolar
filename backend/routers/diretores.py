@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from config.database import get_db
 from models.usuarios import Diretores
-from schemas.diretores import DiretorResponse, DiretorCreate, DiretorUpdate
+from schemas.diretores import DiretorResponse, DiretorCreate, DiretorUpdate, DiretorDelete
 from utils.geradorCredenciais import gerarCredenciais
 
 router = APIRouter( 
@@ -46,3 +46,13 @@ def atualizar_diretor(dados: DiretorUpdate, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(diretor)
     return diretor
+
+
+@router.delete("/{diretor_id}", status_code=204)
+def remover_diretor(dados: DiretorDelete, db: Session = Depends(get_db)):
+    diretor = db.query(Diretores.filter(Diretores.id == dados.id).first())
+    if diretor is None:
+        raise HTTPException(status_code=401, detail="Diretor não encontrado")
+
+    db.commit()
+    db.delete(diretor)
