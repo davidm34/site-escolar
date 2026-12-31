@@ -20,13 +20,11 @@ def listar_diretores(db: Session = Depends(get_db)):
 @router.post("/", response_model=DiretorResponse)
 def criar_diretor(dados : DiretorCreate,  db : Session = Depends(get_db)):
     login, senha = gerarCredenciais(dados.nome_completo)
-    diretor = {
-        'nome_completo' : dados.nome_completo,
-        'login': login,
-        'senha': senha,
-        'cargo': 'diretor'
-    }
-    novo_diretor = Diretores(**diretor.model_dump())
+    novo_diretor = Diretores(
+        nome_completo = dados.nome_completo,
+        login = login,
+        senha = senha,
+    )
     db.add(novo_diretor)
     db.commit()
     db.refresh(novo_diretor)

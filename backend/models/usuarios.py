@@ -7,7 +7,7 @@ class Usuarios(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     nome_completo = Column(String(255), nullable=False)
-    login = Column(String(100), nullable=False)
+    login = Column(String(100), nullable=False, unique=True)
     senha = Column(String(100), nullable=False)
     cargo = Column(String(100), nullable=False)
 
